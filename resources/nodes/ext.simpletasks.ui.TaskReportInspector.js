@@ -64,9 +64,7 @@ ext.simpletasks.ui.TaskReportInspector.prototype.createFields = function () {
 		$overlay: true
 	} );
 
-	this.dateInput = new mw.widgets.DateInputWidget( {
-		$overlay: true
-	} );
+	this.dateInput = new OOJSPlus.ui.widget.DateInputWidget();
 	this.stateInput = new OO.ui.MenuTagMultiselectWidget( {
 		$overlay: true,
 		options: [
