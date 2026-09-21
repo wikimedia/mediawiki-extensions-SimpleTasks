@@ -109,7 +109,8 @@
 				"ext.visualEditor.mwcore",
 				"oojs-ui",
 				"mediawiki.widgets.UsersMultiselectWidget",
-				"mediawiki.widgets.NamespacesMultiselectWidget"
+				"mediawiki.widgets.NamespacesMultiselectWidget",
+				"ext.oOJSPlus.widgets"
 			]
 		},
 		"ext.simpletasks.api": {
