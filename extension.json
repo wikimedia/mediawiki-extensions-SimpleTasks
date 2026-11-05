@@ -29,6 +29,19 @@
 		"UnifiedTaskOverview": {
 			"TaskDescriptorRegistry": {
 				"simple-tasks-task": "\\SimpleTasks\\SimpleTasksTaskDescriptor"
+			},
+			"TaskTypeRegistry": {
+				"task": {
+					"prefixes": [ "simple-tasks-task" ],
+					"label": "simple-tasks-uto-type-label",
+					"itemLabel": "simple-tasks-uto-type-item-label",
+					"headerIsTask": true,
+					"droplet": {
+						"name": "simple-tasks-uto-droplet-mytasks",
+						"description": "simple-tasks-uto-droplet-mytasks-desc",
+						"featured": true
+					}
+				}
 			}
 		},
 		"MWStakeContentProvisioner": {
