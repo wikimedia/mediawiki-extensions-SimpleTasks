@@ -412,7 +412,7 @@ class SimpleTaskManager {
 			__METHOD__
 		);
 
-		if ( $res ) {
+		if ( $res && $task instanceof SimpleTask ) {
 			$this->hookContainer->run( 'SimpleTasksDeleteTask', [ $task ] );
 		}
 
