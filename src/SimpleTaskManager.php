@@ -167,15 +167,18 @@ class SimpleTaskManager {
 	 * @return SimpleTaskManager
 	 */
 	public function forDate( DateTime $date, ?string $operator = 'eq' ): SimpleTaskManager {
+		$db = $this->loadBalancer->getConnection( ILoadBalancer::DB_REPLICA );
+		// The format of timestamps depends on the database type
+		$timestamp = $db->timestamp( $date->format( 'YmdHis' ) );
 		switch ( $operator ) {
 			case 'eq':
-				$this->conds['st_duedate'] = $date->format( 'YmdHis' );
+				$this->conds['st_duedate'] = $timestamp;
 				break;
 			case 'lt':
-				$this->conds[] = 'st_duedate <= ' . $date->format( 'YmdHis' );
+				$this->conds[] = $db->expr( 'st_duedate', '<=', $timestamp );
 				break;
 			case 'gt':
-				$this->conds[] = 'st_duedate >= ' . $date->format( 'YmdHis' );
+				$this->conds[] = $db->expr( 'st_duedate', '>=', $timestamp );
 				break;
 		}
 
@@ -233,7 +236,7 @@ class SimpleTaskManager {
 				continue;
 			}
 			$check = $checklist[0];
-			$dueDate = DateTime::createFromFormat( 'YmdHis', $row->st_duedate );
+			$dueDate = DateTime::createFromFormat( 'YmdHis', wfTimestamp( TS_MW, $row->st_duedate ) );
 			$tasks[] = new SimpleTask(
 				$check,
 				$row->st_text,
