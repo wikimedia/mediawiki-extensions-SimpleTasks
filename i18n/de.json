@@ -29,5 +29,9 @@
 	"simple-tasks-taskreport-state-title-open": "Aufgabe ist offen",
 	"simple-tasks-taskreport-state-title-done": "Aufgabe ist erledigt",
 	"simple-tasks-taskreport-state-filter-done": "Erledigt",
-	"simple-tasks-taskreport-state-filter-open": "Offen"
+	"simple-tasks-taskreport-state-filter-open": "Offen",
+	"simple-tasks-uto-droplet-mytasks": "Meine offenen Aufgaben",
+	"simple-tasks-uto-droplet-mytasks-desc": "Zeigt alle offenen Aufgaben, die dem angemeldeten Benutzer zugewiesen sind.",
+	"simple-tasks-uto-type-label": "Aufgaben",
+	"simple-tasks-uto-type-item-label": "Aufgabe"
 }

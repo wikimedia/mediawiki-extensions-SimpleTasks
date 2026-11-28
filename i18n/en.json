@@ -28,5 +28,9 @@
 	"simple-tasks-taskreport-state-title-open": "Task is open",
 	"simple-tasks-taskreport-state-title-done": "Task is done",
 	"simple-tasks-taskreport-state-filter-done": "Done",
-	"simple-tasks-taskreport-state-filter-open": "Open"
+	"simple-tasks-taskreport-state-filter-open": "Open",
+	"simple-tasks-uto-droplet-mytasks": "My open tasks",
+	"simple-tasks-uto-droplet-mytasks-desc": "Displays all open tasks the current user is assigned to.",
+	"simple-tasks-uto-type-label": "Tasks",
+	"simple-tasks-uto-type-item-label": "Task"
 }
