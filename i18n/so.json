@@ -28,5 +28,9 @@
 	"simple-tasks-taskreport-state-title-open": "Hawshu way furan tahay",
 	"simple-tasks-taskreport-state-title-done": "Hawshu way dhammaatay",
 	"simple-tasks-taskreport-state-filter-done": "La dhammeeyay",
-	"simple-tasks-taskreport-state-filter-open": "Furan"
+	"simple-tasks-taskreport-state-filter-open": "Furan",
+	"simple-tasks-uto-droplet-mytasks": "Hawlahayga furan",
+	"simple-tasks-uto-droplet-mytasks-desc": "Wuxuu muujiyaa dhammaan hawlaha furan ee loo xilsaaray isticmaalaha hadda jira.",
+	"simple-tasks-uto-type-label": "Hawlaha",
+	"simple-tasks-uto-type-item-label": "Hawsha"
 }
