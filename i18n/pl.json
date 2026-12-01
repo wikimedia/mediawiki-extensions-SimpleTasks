@@ -1,0 +1,36 @@
+{
+	"@metadata": {
+		"authors": [
+			"PanWor"
+		]
+	},
+	"simple-tasks-desc": "Tworzenie zadań dla użytkowników",
+	"simple-tasks-task-duedate": "Termin wykonania: $1",
+	"simple-tasks-task-desc": "Zadanie utworzone w treści strony",
+	"simple-tasks-notif-key": "Przypisanie zadania",
+	"simple-tasks-notif-message": "{{GENDER:$1|przypisał|przypisała|przypisał(a)}} Ci zadanie: „$1”",
+	"simple-tasks-notif-message-with-due-date": "{{GENDER:$1|przypisał|przypisała|przypisał(a)}} Ci zadanie: „$1”. Termin wykonania zadania: $2",
+	"simple-tasks-taskreport-no-results": "Nie znaleziono zadań dla wybranych filtrów",
+	"simple-tasks-taskreport-header-task": "Zadanie",
+	"simple-tasks-taskreport-header-assignee": "Przypisana osoba",
+	"simple-tasks-taskreport-header-page": "Występuje na stronie",
+	"simple-tasks-taskreport-header-due-to": "Termin wykonania",
+	"simple-tasks-taskreport-header-state": "Stan",
+	"simple-tasks-droplet-taskreport-name": "Raport zadań",
+	"simple-tasks-droplet-taskreport-description": "Tworzy przegląd zadań",
+	"simple-tasks-taskreport-inspector-title": "Raport zadań",
+	"simple-tasks-taskreport-inspector-state-done": "wykonane",
+	"simple-tasks-taskreport-inspector-state-open": "otwarte",
+	"simple-tasks-taskreport-inspector-label-user": "Przypisane osoby",
+	"simple-tasks-taskreport-inspector-label-namespaces": "Przestrzenie nazw",
+	"simple-tasks-taskreport-inspector-label-due-date": "Wykonać do",
+	"simple-tasks-taskreport-inspector-label-state": "Stan",
+	"simple-tasks-taskreport-state-title-open": "Zadanie jest otwarte",
+	"simple-tasks-taskreport-state-title-done": "Zadanie jest wykonane",
+	"simple-tasks-taskreport-state-filter-done": "Wykonane",
+	"simple-tasks-taskreport-state-filter-open": "Otwarte",
+	"simple-tasks-uto-droplet-mytasks": "Moje otwarte zadania",
+	"simple-tasks-uto-droplet-mytasks-desc": "Wyświetla wszystkie otwarte zadania przypisane do bieżącego użytkownika.",
+	"simple-tasks-uto-type-label": "Zadania",
+	"simple-tasks-uto-type-item-label": "Zadanie"
+}
