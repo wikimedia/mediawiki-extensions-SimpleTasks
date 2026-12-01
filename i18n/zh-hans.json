@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"GuoPC",
 			"Peterxy",
 			"Peterxy12"
 		]
@@ -29,5 +30,9 @@
 	"simple-tasks-taskreport-state-title-open": "任务已开放",
 	"simple-tasks-taskreport-state-title-done": "任务已完成",
 	"simple-tasks-taskreport-state-filter-done": "完成",
-	"simple-tasks-taskreport-state-filter-open": "开放"
+	"simple-tasks-taskreport-state-filter-open": "开放",
+	"simple-tasks-uto-droplet-mytasks": "我未完成的任务",
+	"simple-tasks-uto-droplet-mytasks-desc": "显示当前用户被分配的所有未完成任务。",
+	"simple-tasks-uto-type-label": "任务",
+	"simple-tasks-uto-type-item-label": "任务"
 }
