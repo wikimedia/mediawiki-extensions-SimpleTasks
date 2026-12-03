@@ -28,5 +28,9 @@
 	"simple-tasks-taskreport-state-title-open": "A tarefa está aberta",
 	"simple-tasks-taskreport-state-title-done": "A tarefa está feita",
 	"simple-tasks-taskreport-state-filter-done": "Feita",
-	"simple-tasks-taskreport-state-filter-open": "Aberta"
+	"simple-tasks-taskreport-state-filter-open": "Aberta",
+	"simple-tasks-uto-droplet-mytasks": "As miñas tarefas abertas",
+	"simple-tasks-uto-droplet-mytasks-desc": "Mostra todas as tarefas abertas ás que está asignado o usuario actual.",
+	"simple-tasks-uto-type-label": "Tarefas",
+	"simple-tasks-uto-type-item-label": "Tarefa"
 }
