@@ -8,7 +8,7 @@
 	"url": "https://www.mediawiki.org/wiki/Extension:SimpleTasks",
 	"descriptionmsg": "simple-tasks-desc",
 	"requires": {
-		"MediaWiki": ">= 1.43.0",
+		"MediaWiki": ">= 1.47.0",
 		"extensions": {
 			"Checklists": ">= 2.0.0",
 			"AtMentions": ">= 2.0.0",
