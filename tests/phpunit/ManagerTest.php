@@ -20,7 +20,7 @@ use Wikimedia\Rdbms\ILoadBalancer;
 class ManagerTest extends TestCase {
 
 	/**
-	 * @param ChecklistItem $checklistItem
+	 * @param string $stringItem
 	 * @param array|null $expected
 	 *
 	 * @dataProvider provideData
@@ -28,7 +28,8 @@ class ManagerTest extends TestCase {
 	 *
 	 * @return void
 	 */
-	public function testProcessTasks( ChecklistItem $checklistItem, ?array $expected ) {
+	public function testProcessTasks( string $stringItem, ?array $expected ) {
+		$checklistItem = $this->checkChecklistItemMock( $stringItem );
 		$manager = new SimpleTaskManager(
 			$this->getLoadBalancerMock(),
 			$this->getChecklistManagerMock(),
@@ -53,18 +54,18 @@ class ManagerTest extends TestCase {
 	/**
 	 * @return array[]
 	 */
-	public function provideData() {
+	public static function provideData() {
 		return [
 			'empty' => [
-				$this->checkChecklistItemMock( '' ),
+				'',
 				null,
 			],
 			'without-mention' => [
-				$this->checkChecklistItemMock( 'foo' ),
+				'foo',
 				null,
 			],
 			'with-mention' => [
-				$this->checkChecklistItemMock( 'Foo [[User:Bar]]' ),
+				'Foo [[User:Bar]]',
 				[
 					'text' => 'Foo',
 					'assignee' => 'Bar',
@@ -72,7 +73,7 @@ class ManagerTest extends TestCase {
 				],
 			],
 			'with-mention-and-duedate' => [
-				$this->checkChecklistItemMock( 'Foo [[User:Bar]] brown fox <datetime>2022/01/01</datetime>' ),
+				'Foo [[User:Bar]] brown fox <datetime>2022/01/01</datetime>',
 				[
 					'text' => 'Foo brown fox',
 					'assignee' => 'Bar',
