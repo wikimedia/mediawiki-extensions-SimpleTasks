@@ -164,12 +164,6 @@
 			"services": [ "SimpleTaskManager" ]
 		},
 		{
-			"method": "POST",
-			"path": "/simple_tasks/{id}/set_status",
-			"class": "SimpleTasks\\Rest\\UpdateStatus",
-			"services": [ "SimpleTaskManager", "ChecklistManager" ]
-		},
-		{
 			"method": "GET",
 			"path": "/simple_tasks/report/{count}",
 			"class": "SimpleTasks\\Rest\\RetrieveTasksFromFilter",
