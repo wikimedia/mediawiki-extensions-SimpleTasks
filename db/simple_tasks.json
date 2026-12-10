@@ -19,6 +19,15 @@
 				}
 			},
 			{
+				"name": "st_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
 				"name": "st_duedate",
 				"type": "mwtimestamp",
 				"options": {
@@ -46,6 +55,11 @@
 				"name": "st_check_id",
 				"columns": [ "st_check_id" ],
 				"unique": true
+			},
+			{
+				"name": "st_actor",
+				"columns": [ "st_actor" ],
+				"unique": false
 			}
 		],
 		"pk": []

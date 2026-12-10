@@ -4,6 +4,7 @@ namespace SimpleTasks\Hook;
 
 use MediaWiki\Installer\DatabaseUpdater;
 use MediaWiki\Installer\Hook\LoadExtensionSchemaUpdatesHook;
+use PopulateSimpleTasksActor;
 
 class RunDatabaseUpdates implements LoadExtensionSchemaUpdatesHook {
 
@@ -20,5 +21,11 @@ class RunDatabaseUpdates implements LoadExtensionSchemaUpdatesHook {
 			'simple_tasks',
 			"$dir/db/$dbType/simple_tasks.sql"
 		);
+		$updater->addExtensionField(
+			'simple_tasks',
+			'st_actor',
+			"$dir/db/$dbType/simple_tasks_actor_patch.sql"
+		);
+		$updater->addPostDatabaseUpdateMaintenance( PopulateSimpleTasksActor::class );
 	}
 }

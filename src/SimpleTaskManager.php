@@ -11,6 +11,7 @@ use MediaWiki\Extension\DateTimeTools\DateTimeParser;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Language\Language;
 use MediaWiki\Title\Title;
+use MediaWiki\User\ActorNormalization;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use MWStake\MediaWiki\Component\Events\Notifier;
@@ -57,6 +58,9 @@ class SimpleTaskManager {
 	/** @var HookContainer */
 	private $hookContainer;
 
+	/** @var ActorNormalization */
+	private $actorNormalization;
+
 	/**
 	 * @param ILoadBalancer $loadBalancer
 	 * @param ChecklistManager $checklistManager
@@ -66,11 +70,12 @@ class SimpleTaskManager {
 	 * @param Notifier $notifier
 	 * @param Language $contentLanguage
 	 * @param HookContainer $hookContainer
+	 * @param ActorNormalization $actorNormalization
 	 */
 	public function __construct(
 		ILoadBalancer $loadBalancer, ChecklistManager $checklistManager, UserFactory $userFactory,
 		MentionParser $mentionParser, DateTimeParser $dateTimeParser, Notifier $notifier,
-		Language $contentLanguage, HookContainer $hookContainer
+		Language $contentLanguage, HookContainer $hookContainer, ActorNormalization $actorNormalization
 	) {
 		$this->loadBalancer = $loadBalancer;
 		$this->checklistManager = $checklistManager;
@@ -80,6 +85,7 @@ class SimpleTaskManager {
 		$this->notifier = $notifier;
 		$this->contentLanguage = $contentLanguage;
 		$this->hookContainer = $hookContainer;
+		$this->actorNormalization = $actorNormalization;
 	}
 
 	/**
@@ -114,7 +120,9 @@ class SimpleTaskManager {
 		if ( !$user->isRegistered() ) {
 			return $this;
 		}
-		$this->userCondition[] = $user->getId();
+		$db = $this->loadBalancer->getConnection( ILoadBalancer::DB_REPLICA );
+		// Users without an actor cannot have tasks; -1 never matches
+		$this->userCondition[] = $this->actorNormalization->findActorId( $user, $db ) ?? -1;
 		return $this;
 	}
 
@@ -191,7 +199,7 @@ class SimpleTaskManager {
 	 */
 	private function formatConditions( IDatabase $db ) {
 		if ( !empty( $this->userCondition ) ) {
-			$this->conds[] = 'st_user IN (' . $db->makeList( $this->userCondition ) . ')';
+			$this->conds['st_actor'] = $this->userCondition;
 			$this->userCondition = [];
 		}
 		if ( !empty( $this->namespaceCondition ) ) {
@@ -219,14 +227,18 @@ class SimpleTaskManager {
 
 		$this->conds = [];
 		$res = $db->select(
-			[ 'simple_tasks', 'checklist_items', 'page' ],
-			[ 'st_check_id', 'st_user', 'st_duedate', 'ci_page', 'st_text', 'st_completed', 'page_namespace' ],
+			[ 'simple_tasks', 'checklist_items', 'page', 'actor' ],
+			[
+				'st_check_id', 'st_actor', 'st_duedate', 'ci_page', 'st_text', 'st_completed', 'page_namespace',
+				'actor_user', 'actor_name'
+			],
 			$conds,
 			__METHOD__,
 			[],
 			[
 				'checklist_items' => [ 'INNER JOIN', 'ci_id = st_check_id' ],
-				'page' => [ 'INNER JOIN', 'page_id = ci_page' ]
+				'page' => [ 'INNER JOIN', 'page_id = ci_page' ],
+				'actor' => [ 'INNER JOIN', 'actor_id = st_actor' ]
 			]
 		);
 		$tasks = [];
@@ -240,7 +252,7 @@ class SimpleTaskManager {
 			$tasks[] = new SimpleTask(
 				$check,
 				$row->st_text,
-				$this->userFactory->newFromId( intval( $row->st_user ) ),
+				$this->userFactory->newFromAnyId( $row->actor_user, $row->actor_name, $row->st_actor ),
 				$dueDate ?: null,
 			);
 		}
@@ -374,6 +386,7 @@ class SimpleTaskManager {
 			[
 				'st_check_id' => $task->getChecklistItem()->getId(),
 				'st_user' => $task->getUser()->getId(),
+				'st_actor' => $this->actorNormalization->acquireActorId( $task->getUser(), $dbw ),
 				'st_duedate' => $task->getDueDate() ? $dbw->timestamp( $task->getDueDate()->format( 'YmdHis' ) ) : null,
 				'st_text' => $task->getText(),
 				'st_completed' => $task->isCompleted() ? 1 : 0,

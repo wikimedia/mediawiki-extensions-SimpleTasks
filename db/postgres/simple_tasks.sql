@@ -4,8 +4,11 @@
 -- See https://www.mediawiki.org/wiki/Manual:Schema_changes
 CREATE TABLE simple_tasks (
   st_check_id TEXT NOT NULL, st_user INT NOT NULL,
+  st_actor BIGINT DEFAULT 0 NOT NULL,
   st_duedate TIMESTAMPTZ DEFAULT NULL,
   st_text TEXT NOT NULL, st_completed INT NOT NULL
 );
 
 CREATE UNIQUE INDEX st_check_id ON simple_tasks (st_check_id);
+
+CREATE INDEX st_actor ON simple_tasks (st_actor);
