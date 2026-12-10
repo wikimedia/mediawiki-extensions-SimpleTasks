@@ -13,7 +13,8 @@ return [
 			$services->getService( 'DateTimeToolParser' ),
 			$services->getService( 'MWStake.Notifier' ),
 			$services->getContentLanguage(),
-			$services->getHookContainer()
+			$services->getHookContainer(),
+			$services->getActorNormalization()
 		);
 	},
 ];

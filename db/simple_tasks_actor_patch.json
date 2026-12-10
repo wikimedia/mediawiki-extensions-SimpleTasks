@@ -1,0 +1,125 @@
+{
+	"comment": "Add st_actor column to simple_tasks",
+	"before": {
+		"name": "simple_tasks",
+		"columns": [
+			{
+				"name": "st_check_id",
+				"type": "binary",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			},
+			{
+				"name": "st_user",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "st_duedate",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": false
+				}
+			},
+			{
+				"name": "st_text",
+				"type": "text",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "st_completed",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "st_check_id",
+				"columns": [
+					"st_check_id"
+				],
+				"unique": true
+			}
+		],
+		"pk": []
+	},
+	"after": {
+		"name": "simple_tasks",
+		"columns": [
+			{
+				"name": "st_check_id",
+				"type": "binary",
+				"options": {
+					"length": 255,
+					"notnull": true
+				}
+			},
+			{
+				"name": "st_user",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "st_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
+				"name": "st_duedate",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": false
+				}
+			},
+			{
+				"name": "st_text",
+				"type": "text",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "st_completed",
+				"type": "integer",
+				"options": {
+					"unsigned": true,
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "st_check_id",
+				"columns": [
+					"st_check_id"
+				],
+				"unique": true
+			},
+			{
+				"name": "st_actor",
+				"columns": [
+					"st_actor"
+				],
+				"unique": false
+			}
+		],
+		"pk": []
+	}
+}

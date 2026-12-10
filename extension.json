@@ -59,6 +59,9 @@
 	"AutoloadNamespaces": {
 		"SimpleTasks\\": "src/"
 	},
+	"AutoloadClasses": {
+		"PopulateSimpleTasksActor": "maintenance/PopulateSimpleTasksActor.php"
+	},
 	"TestAutoloadNamespaces": {
 		"SimpleTasks\\Tests\\": "tests/phpunit/"
 	},

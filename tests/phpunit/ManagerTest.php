@@ -10,6 +10,7 @@ use MediaWiki\Extension\DateTimeTools\DateTimeParser;
 use MediaWiki\HookContainer\HookContainer;
 use MediaWiki\Language\Language;
 use MediaWiki\Title\Title;
+use MediaWiki\User\ActorNormalization;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use MWStake\MediaWiki\Component\Events\Notifier;
@@ -38,7 +39,8 @@ class ManagerTest extends TestCase {
 			$this->getDateTimeParserMock(),
 			$this->createMock( Notifier::class ),
 			$this->createMock( Language::class ),
-			$this->createMock( HookContainer::class )
+			$this->createMock( HookContainer::class ),
+			$this->createMock( ActorNormalization::class )
 		);
 		$task = $manager->processTask( $checklistItem );
 		if ( $expected === null ) {

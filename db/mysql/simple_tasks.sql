@@ -5,8 +5,10 @@
 CREATE TABLE /*_*/simple_tasks (
   st_check_id VARBINARY(255) NOT NULL,
   st_user INT UNSIGNED NOT NULL,
+  st_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   st_duedate BINARY(14) DEFAULT NULL,
   st_text LONGTEXT NOT NULL,
   st_completed INT NOT NULL,
-  UNIQUE INDEX st_check_id (st_check_id)
+  UNIQUE INDEX st_check_id (st_check_id),
+  INDEX st_actor (st_actor)
 ) /*$wgDBTableOptions*/;
