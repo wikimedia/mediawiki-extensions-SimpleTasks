@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"simple-tasks-taskreport-header-task": "کم",
@@ -12,5 +13,25 @@
 	"simple-tasks-taskreport-state-filter-done": "تھی ڳیا",
 	"simple-tasks-taskreport-state-filter-open": "کھولو",
 	"simple-tasks-uto-type-label": "ٹاسک",
-	"simple-tasks-uto-type-item-label": "کم"
+	"simple-tasks-uto-type-item-label": "کم",
+	"simple-tasks-desc": "ورتݨ آلیاں کیتے کم بݨاؤ",
+	"simple-tasks-task-duedate": "آخری تاریخ: $1",
+	"simple-tasks-task-desc": "ورقہ مواد وچ بݨایا ڳیا کم",
+	"simple-tasks-notif-key": "کم تفویض",
+	"simple-tasks-notif-message": "{{GENDER:$1|تساں کوں کم تفویض کیتا}}: \"$1\"",
+	"simple-tasks-notif-message-with-due-date": "{{GENDER:$1|تساں کوں کم تفویض کیتا}}: \"$1\"۔ کم دی آخری تاریخ $2 ہے",
+	"simple-tasks-taskreport-no-results": "چݨے فلٹراں نال کوئی کم کائنی لبھیا",
+	"simple-tasks-taskreport-header-assignee": "تفویض یافتہ",
+	"simple-tasks-taskreport-header-page": "ورقے تے نظر آندے",
+	"simple-tasks-taskreport-header-due-to": "آخری تاریخ",
+	"simple-tasks-taskreport-header-state": "حالت",
+	"simple-tasks-droplet-taskreport-name": "کم رپورٹ",
+	"simple-tasks-droplet-taskreport-description": "کماں دا جائزہ بݨیندے",
+	"simple-tasks-taskreport-inspector-title": "کم رپورٹ",
+	"simple-tasks-taskreport-inspector-label-user": "تفویض یافتگان",
+	"simple-tasks-taskreport-inspector-label-due-date": "آخری تاریخ تائیں",
+	"simple-tasks-taskreport-state-title-open": "کم کھلا ہے",
+	"simple-tasks-taskreport-state-title-done": "کم تھی ڳیا ہے",
+	"simple-tasks-uto-droplet-mytasks": "میرے کھلے کم",
+	"simple-tasks-uto-droplet-mytasks-desc": "موجودہ ورتݨ آلے کوں تفویض سارے کھلے کم ݙکھاوے۔"
 }
