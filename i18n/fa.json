@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Jeeputer",
+			"LProfo",
 			"Rulebased"
 		]
 	},
@@ -15,5 +16,6 @@
 	"simple-tasks-taskreport-inspector-label-state": "وضعیت",
 	"simple-tasks-taskreport-state-title-done": "وظیفه انجام شده است",
 	"simple-tasks-taskreport-state-filter-done": "انجام شد",
-	"simple-tasks-taskreport-state-filter-open": "گشودن"
+	"simple-tasks-taskreport-state-filter-open": "گشودن",
+	"simple-tasks-uto-type-item-label": "وظیفه"
 }
